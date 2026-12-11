@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Find in conversation",
+    "description": "Press Ctrl+F to open a VS Code-style find bar over the conversation. Every match is highlighted, Enter and Shift+Enter jump forward and backward, F3 repeats, Esc closes. Collapsed thinking and process blocks that contain a match open automatically while you search."
+  },
+  "title": "Find in conversation",
+  "placeholder": "Find",
+  "label": "Find in conversation",
+  "previous": "Previous match (Shift+Enter)",
+  "next": "Next match (Enter)",
+  "close": "Close (Esc)",
+  "matchCase": "Match case",
+  "wholeWord": "Match whole word",
+  "noResults": "No results",
+  "count": "{current} of {total}",
+  "expanded": "Opened {count} collapsed block(s) while searching",
+  "expandHint": "Collapsed blocks are opened while searching so their text is included",
+  "highlightUnavailable": "This browser cannot paint match highlights"
+}

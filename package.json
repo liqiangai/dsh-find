@@ -1,0 +1,55 @@
+{
+  "name": "dsh-find",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VS Code-style find bar for the DSH conversation: Ctrl+F, highlight every match, Enter/Shift+Enter to jump, collapsed blocks expand automatically, Esc to close.",
+  "author": "liqiangai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liqiangai/dsh-find.git"
+  },
+  "homepage": "https://github.com/liqiangai/dsh-find#readme",
+  "bugs": {
+    "url": "https://github.com/liqiangai/dsh-find/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "find",
+    "search",
+    "vscode"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/extract-fixtures.mjs",
+    "check": "node scripts/build.mjs --check && node scripts/extract-fixtures.mjs --check && node --import ./tests/harness-boot.mjs --test tests/engine.test.mjs tests/wiring.test.mjs tests/parity.test.mjs && node scripts/validate.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "license": "MIT"
+}

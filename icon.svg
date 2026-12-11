@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Find">
+  <g fill="none" stroke="#3b82f6" stroke-linecap="round">
+    <circle cx="15" cy="15" r="7.5" stroke-width="3"/>
+    <path d="m20.5 20.5 7.2 7.2" stroke-width="3.4"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+# Dependencies and tool output
+node_modules/
+pnpm-debug.log*
+npm-debug.log*
+*.log
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Scratch work
+scratch/
+tmp/

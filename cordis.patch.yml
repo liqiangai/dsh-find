@@ -1,0 +1,6 @@
+# Find bar for the DSH conversation.
+# One row mounts the bundle: the Host half is inert, and the package's
+# dsh.client Web half registers the Ctrl+F find bar into shell.overlay.
+- insert:
+    - id: dsh-find
+      name: 'dsh-find'
