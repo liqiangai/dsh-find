@@ -12,7 +12,7 @@
   "matchCase": "区分大小写",
   "wholeWord": "全字匹配",
   "noResults": "无结果",
-  "count": "第 {current} 个，共 {total} 个",
+  "count": "{current} / {total}",
   "expanded": "查找时已展开 {count} 个折叠区块",
   "expandHint": "查找时会展开折叠区块，使其中的文字也参与匹配",
   "highlightUnavailable": "当前浏览器无法绘制匹配高亮"

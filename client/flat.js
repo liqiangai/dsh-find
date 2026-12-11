@@ -771,7 +771,7 @@ function factory(require) {
   const findBarHandle = { current: null }
 
   /** Width of the bar in CSS pixels; placeBar keeps it inside the column. */
-  const BAR_WIDTH = 352
+  const BAR_WIDTH = 600
 
   /** Debounce before a typed query runs. */
   const QUERY_DEBOUNCE_MS = 120
@@ -1218,8 +1218,8 @@ function factory(require) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-width: 56px;
-  max-width: 132px;
+  min-width: 48px;
+  max-width: 120px;
   overflow: hidden;
   padding: 0 2px;
   font-size: 12px;
@@ -1339,7 +1339,7 @@ function factory(require) {
     matchCase: '区分大小写',
     wholeWord: '全字匹配',
     noResults: '无结果',
-    count: '第 {current} 个，共 {total} 个',
+    count: '{current} / {total}',
     expanded: '已展开 {count} 个含匹配的折叠区块',
     expandHint: '含匹配的折叠区块会自动展开',
     highlightUnavailable: '当前浏览器无法绘制匹配高亮',
