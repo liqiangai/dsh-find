@@ -500,6 +500,9 @@ function selectedConversationText() {
 const FIND_ICON_SIZE = 24
 const FIND_ICON_FALLBACK_GAP = 8
 
+/** Leftover tab-row width needed to keep the bar in the row; below it the bar drops below the header. */
+const MIN_ROW_SEAT_WIDTH = 420
+
 /** The view tab row's geometry, or null while it is not rendered. */
 function findTabRow() {
   const tabs = document.querySelector('[data-conversation-tabs]')
@@ -617,7 +620,9 @@ function placeBar(container, barWidth, barHeight = 38) {
   }
   const rect = container.getBoundingClientRect()
   const right = Math.min(rect.right - 16, rightLimit)
-  // Seat the bar in the view tab row, after the row's last control.
+  // Seat the bar in the view tab row only when the leftover space can hold a
+  // readable bar. A dragged-in right sidebar shrinks that space, so the bar
+  // drops to the transcript's full width instead of squeezing its input.
   const row = findTabRow()
   if (row !== null) {
     const moreRect = row.more?.getBoundingClientRect()
@@ -626,7 +631,7 @@ function placeBar(container, barWidth, barHeight = 38) {
       ? moreRect.right + gap
       : row.rect.right + gap + FIND_ICON_SIZE + gap
     const available = right - left
-    if (available >= 240) {
+    if (available >= MIN_ROW_SEAT_WIDTH) {
       return {
         left,
         top: Math.max(topLimit, Math.round(rowCenterY(row) - barHeight / 2)),
@@ -637,9 +642,12 @@ function placeBar(container, barWidth, barHeight = 38) {
   const layerBottom = bounds === undefined
     ? (window.innerHeight || document.documentElement.clientHeight || 800)
     : bounds.bottom
-  const width = Math.max(240, Math.min(barWidth, rect.width - 32))
+  // Use the whole transcript width below the header, not the leftover after
+  // the tabs: a narrow column still gets a usable input.
+  const edge = Math.min(rect.right - 12, rightLimit)
+  const width = Math.max(280, Math.min(barWidth, rect.width - 24))
   return {
-    left: Math.max(16, right - width),
+    left: Math.max(16, edge - width),
     top: Math.max(topLimit, Math.min(rect.top + 8, layerBottom - 120)),
     width,
   }

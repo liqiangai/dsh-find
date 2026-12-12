@@ -581,8 +581,8 @@ test('placeBar keeps the bar inside the conversation column', () => {
     env.container.getBoundingClientRect = () => ({ top: 100, right: 900, bottom: 800, left: 300, width: 600, height: 700 })
     viewportDocument(env)
     const placement = placeBar(env.container, 600)
-    assert.equal(placement.width, 568)
-    assert.equal(placement.left, 316)
+    assert.equal(placement.width, 576)
+    assert.equal(placement.left, 312)
     assert.equal(placement.top, 108)
   } finally {
     env.restore()
@@ -626,16 +626,33 @@ test('placeBar starts right after the view tabs, inside that tab row', () => {
   }
 })
 
-test('placeBar narrows the bar when the tab row leaves less than its full width', () => {
+test('a squeezed tab row drops the bar to the full transcript width', () => {
   const env = conversation()
   try {
     env.container.getBoundingClientRect = () => ({ top: 100, right: 900, bottom: 800, left: 300, width: 600, height: 700 })
     tabRow(env, { tabsRight: 560, moreRight: 592 })
     viewportDocument(env)
+    // Only 282px would be left after the tabs; the bar uses the column instead.
     const narrow = placeBar(env.container, 600, 38)
-    // 884 - (592 + 10) = 282, between the 240 minimum and the preferred width.
-    assert.equal(narrow.left, 602)
-    assert.equal(narrow.width, 282)
+    assert.equal(narrow.left, 312)
+    assert.equal(narrow.width, 576)
+    assert.equal(narrow.top, 108)
+  } finally {
+    env.restore()
+  }
+})
+
+test('placeBar keeps the row seat when the leftover space still fits a readable bar', () => {
+  const env = conversation()
+  try {
+    env.container.getBoundingClientRect = () => ({ top: 100, right: 900, bottom: 800, left: 300, width: 600, height: 700 })
+    tabRow(env, { tabsRight: 380, moreRight: 420 })
+    viewportDocument(env)
+    const placement = placeBar(env.container, 600, 38)
+    // More right 420 + row gap 18 = 438; 884 - 438 = 446, above the 420 threshold.
+    assert.equal(placement.left, 438)
+    assert.equal(placement.width, 446)
+    assert.equal(placement.top, 65)
   } finally {
     env.restore()
   }
@@ -675,7 +692,8 @@ test('placeBar falls back below the header when the tab row leaves no room', () 
     tabRow(env, { tabsRight: 860, moreRight: 892 })
     viewportDocument(env)
     const placement = placeBar(env.container, 600, 38)
-    assert.equal(placement.left, 316)
+    assert.equal(placement.left, 312)
+    assert.equal(placement.width, 576)
     assert.equal(placement.top, 108, 'falls back to the transcript top')
   } finally {
     env.restore()

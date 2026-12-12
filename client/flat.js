@@ -621,6 +621,9 @@ function factory(require) {
   const FIND_ICON_SIZE = 24
   const FIND_ICON_FALLBACK_GAP = 8
 
+  /** Leftover tab-row width needed to keep the bar in the row; below it the bar drops below the header. */
+  const MIN_ROW_SEAT_WIDTH = 420
+
   /** The view tab row's geometry, or null while it is not rendered. */
   function findTabRow() {
     const tabs = document.querySelector('[data-conversation-tabs]')
@@ -738,7 +741,9 @@ function factory(require) {
     }
     const rect = container.getBoundingClientRect()
     const right = Math.min(rect.right - 16, rightLimit)
-    // Seat the bar in the view tab row, after the row's last control.
+    // Seat the bar in the view tab row only when the leftover space can hold a
+    // readable bar. A dragged-in right sidebar shrinks that space, so the bar
+    // drops to the transcript's full width instead of squeezing its input.
     const row = findTabRow()
     if (row !== null) {
       const moreRect = row.more?.getBoundingClientRect()
@@ -747,7 +752,7 @@ function factory(require) {
         ? moreRect.right + gap
         : row.rect.right + gap + FIND_ICON_SIZE + gap
       const available = right - left
-      if (available >= 240) {
+      if (available >= MIN_ROW_SEAT_WIDTH) {
         return {
           left,
           top: Math.max(topLimit, Math.round(rowCenterY(row) - barHeight / 2)),
@@ -758,9 +763,12 @@ function factory(require) {
     const layerBottom = bounds === undefined
       ? (window.innerHeight || document.documentElement.clientHeight || 800)
       : bounds.bottom
-    const width = Math.max(240, Math.min(barWidth, rect.width - 32))
+    // Use the whole transcript width below the header, not the leftover after
+    // the tabs: a narrow column still gets a usable input.
+    const edge = Math.min(rect.right - 12, rightLimit)
+    const width = Math.max(280, Math.min(barWidth, rect.width - 24))
     return {
-      left: Math.max(16, right - width),
+      left: Math.max(16, edge - width),
       top: Math.max(topLimit, Math.min(rect.top + 8, layerBottom - 120)),
       width,
     }
@@ -1058,6 +1066,8 @@ function factory(require) {
     const style = placement === null
       ? { top: 16, right: 16, width: BAR_WIDTH, visibility: 'hidden' }
       : { left: placement.left, top: placement.top, width: placement.width }
+    // Narrow bars shed padding and button size so the input keeps its room.
+    const compact = placement !== null && placement.width < 480
 
     const stepButton = (label, up, direction) => h('button', {
       type: 'button',
@@ -1079,6 +1089,7 @@ function factory(require) {
 
     return h('div', {
       'data-dsh-find-ui': '',
+      'data-compact': compact ? '' : undefined,
       ref: barRef,
       role: 'search',
       'aria-label': t('label'),
@@ -1260,6 +1271,12 @@ function factory(require) {
 .dsh-find-button:disabled { opacity: 0.4; cursor: default; }
 .dsh-find-button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary); outline-offset: -1px; }
 .dsh-find-divider { width: 1px; height: 16px; margin: 0 3px; background: var(--dsw-alias-border-l3); }
+/* Narrow column (dragged-in right sidebar): keep the input readable. */
+.dsh-find-bar[data-compact] { gap: 2px; padding: 0 4px 0 8px; }
+.dsh-find-bar[data-compact] .dsh-find-count { min-width: 36px; max-width: 60px; font-size: 11px; }
+.dsh-find-bar[data-compact] .dsh-find-button { width: 24px; height: 24px; }
+.dsh-find-bar[data-compact] .dsh-find-divider { margin: 0 1px; }
+.dsh-find-bar[data-compact] .dsh-find-input { min-width: 72px; }
 `
 
   /** Highlight pseudo-element colors; the global registry lives on the document. */

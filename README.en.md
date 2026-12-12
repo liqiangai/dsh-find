@@ -71,6 +71,10 @@ file previews, and terminal panels are not searched.
   re-runs the query as the conversation grows.
 - `Ctrl+F` is registered as an application command. If the platform reports it
   as taken, resolve the conflict in **Settings → General → Keyboard shortcuts**.
+- Dragging the right sidebar narrows the centre column: the bar then leaves the
+  tab row for the transcript's top right, uses the full column width, and
+  switches to a compact layout (smaller controls and counter) so the input stays
+  readable.
 
 ## Development
 
